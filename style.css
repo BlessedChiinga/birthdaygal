@@ -1,0 +1,1321 @@
+/* =========================================
+   HAPPY BIRTHDAY GLORIA BUTA
+   COMPLETE WEBSITE STYLESHEET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #ff79b0;
+    --gold: #ffe3ae;
+    --white: #ffffff;
+    --glass: rgba(255, 255, 255, 0.09);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    color: white;
+    background: #180b20;
+    overflow-x: hidden;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 5px;
+}
+
+/* =========================================
+   BACKGROUND PHOTOGRAPH
+========================================= */
+
+.background {
+    position: fixed;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(25, 5, 35, 0.35),
+            rgba(55, 10, 45, 0.20)
+        ),
+        url("photos/background.jpeg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    z-index: -1;
+}
+
+/* =========================================
+   FIREWORKS
+========================================= */
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* =========================================
+   ANIMATED DECORATIONS
+========================================= */
+
+#decorations {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 80;
+}
+
+/* =========================================
+   OPENING SCREEN
+========================================= */
+
+#openingScreen {
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #572343,
+            #200c2d,
+            #100716
+        );
+
+    transition: opacity 0.8s;
+    position: relative;
+    z-index: 90;
+    padding: 20px;
+}
+
+#openingScreen.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.envelope-container {
+    width: 100%;
+    max-width: 450px;
+}
+
+.intro-text {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 100px;
+    text-transform: uppercase;
+}
+
+/* =========================================
+   BIRTHDAY ENVELOPE
+========================================= */
+
+.envelope {
+    position: relative;
+    width: min(280px, 85vw);
+    height: 185px;
+
+    border: none;
+    background: transparent;
+
+    margin: 0 auto 30px;
+    display: block;
+
+    perspective: 1000px;
+    animation: envelopeFloat 3s ease-in-out infinite;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+
+    background: #e9a2b6;
+    border-radius: 8px;
+
+    box-shadow: 0 0 65px rgba(255, 100, 180, 0.5);
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        135deg,
+        #f5c4d2,
+        #d77999
+    );
+
+    clip-path: polygon(
+        0 0,
+        50% 58%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+
+    z-index: 3;
+    border-radius: 8px;
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        145deg,
+        #ffd6e2,
+        #e394ad
+    );
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 65%
+    );
+
+    transform-origin: top;
+    transition: transform 0.8s;
+    z-index: 4;
+}
+
+.seal {
+    position: absolute;
+    left: 50%;
+    top: 52%;
+
+    transform: translate(-50%, -50%);
+
+    width: 45px;
+    height: 45px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+    background: #a92354;
+
+    box-shadow: 0 0 20px #ff78ac;
+
+    font-size: 22px;
+    z-index: 5;
+
+    transition: opacity 0.4s;
+}
+
+.letter {
+    position: absolute;
+
+    left: 7%;
+    top: 8%;
+
+    width: 86%;
+    height: 85%;
+
+    background: #fff4eb;
+    color: #9b315a;
+
+    border-radius: 5px;
+    padding: 25px 10px;
+
+    transition: transform 1s;
+    z-index: 2;
+}
+
+.letter h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .seal {
+    opacity: 0;
+}
+
+.envelope.open .letter {
+    transform: translateY(-115px);
+}
+
+.recipient {
+    font-size: 25px;
+    color: var(--gold);
+}
+
+.tap-text {
+    margin-top: 15px;
+    color: #ffc5dd;
+    font-size: 14px;
+    animation: pulse 2s infinite;
+}
+
+/* =========================================
+   TRANSPARENT GLASS INTERFACE
+========================================= */
+
+.glass {
+    background: rgba(255, 255, 255, 0.08);
+
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    border-radius: 22px;
+
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.25),
+        inset 0 0 25px rgba(255, 255, 255, 0.03);
+}
+
+/* =========================================
+   MAIN BIRTHDAY PAGE
+========================================= */
+
+#birthdayPage {
+    animation: fadeIn 1.5s ease;
+}
+
+.hero {
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    padding: 40px 20px;
+}
+
+/* Reduced glass container */
+
+.hero-card {
+    max-width: 750px;
+    width: 90%;
+
+    padding: 35px 25px;
+    border-radius: 25px;
+
+    background: rgba(255, 255, 255, 0.07);
+
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.small-title {
+    color: var(--gold);
+
+    letter-spacing: 3px;
+    font-size: 12px;
+
+    margin-bottom: 20px;
+}
+
+/* Reduced HAPPY BIRTHDAY heading */
+
+.birthday-title {
+    font-size: clamp(24px, 5vw, 50px);
+    color: white;
+
+    line-height: 1.2;
+
+    text-shadow:
+        0 0 15px #ff9acb,
+        0 0 30px #ff4d99;
+
+    animation: titleMove 3s ease-in-out infinite;
+}
+
+/* Reduced GLORIA BUTA heading */
+
+.gloria-name {
+    font-size: clamp(30px, 6vw, 65px);
+    margin: 12px 0;
+
+    line-height: 1.2;
+
+    background: linear-gradient(
+        90deg,
+        #fff4cf,
+        #ff79b0,
+        #ffffff,
+        #ffcf8b
+    );
+
+    background-size: 300%;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+
+    animation: textShine 4s linear infinite;
+}
+
+/* Reduced YOU ARE LOVED heading */
+
+.love-text {
+    font-size: clamp(20px, 3vw, 32px);
+
+    color: #ffc3dd;
+
+    text-shadow: 0 0 20px #ff3388;
+
+    animation: pulse 2s infinite;
+}
+
+.hero-description {
+    max-width: 500px;
+
+    margin: 20px auto;
+
+    line-height: 1.7;
+    font-size: 16px;
+
+    text-shadow: 0 2px 8px #00000055;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.glow-button {
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50px;
+
+    background: linear-gradient(
+        135deg,
+        #d83b80,
+        #8e367d
+    );
+
+    color: white;
+
+    padding: 13px 24px;
+    margin: 10px;
+
+    font-size: 14px;
+
+    box-shadow: 0 0 25px rgba(255, 75, 150, 0.4);
+
+    transition:
+        transform 0.3s,
+        box-shadow 0.3s;
+}
+
+.glow-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 35px #ff69a9;
+}
+
+.glow-button:active {
+    transform: scale(0.95);
+}
+
+.secondary {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* =========================================
+   MUSIC BUTTON
+========================================= */
+
+.music-button {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+
+    z-index: 85;
+
+    padding: 10px 18px;
+
+    color: white;
+    font-size: 13px;
+
+    background: rgba(50, 15, 55, 0.65);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border: 1px solid #ffffff66;
+    border-radius: 30px;
+
+    transition: background 0.3s;
+}
+
+.music-button:hover {
+    background: rgba(216, 59, 128, 0.8);
+}
+
+/* =========================================
+   WEBSITE SECTIONS
+========================================= */
+
+.section {
+    max-width: 1200px;
+
+    margin: auto;
+    padding: 50px 25px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    font-size: clamp(28px, 4vw, 45px);
+
+    color: var(--gold);
+
+    margin: 15px 0;
+
+    text-shadow: 0 0 25px #ff78ac77;
+}
+
+.section-heading p {
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.section-heading span {
+    font-size: 15px;
+}
+
+/* =========================================
+   SPECIAL BIRTHDAY MESSAGE
+========================================= */
+
+.message-card,
+.cake-card,
+.final-card {
+    max-width: 750px;
+
+    margin: auto;
+
+    text-align: center;
+    padding: 35px 25px;
+}
+
+.message-card h2,
+.cake-card h2,
+.final-card h2 {
+    font-size: clamp(24px, 3vw, 34px);
+
+    color: var(--gold);
+
+    margin-bottom: 20px;
+}
+
+.message-card p,
+.cake-card p,
+.final-card p {
+    font-size: 16px;
+    line-height: 1.8;
+
+    margin-bottom: 18px;
+}
+
+.message-card h3 {
+    font-size: 20px;
+    color: #ffc3dd;
+}
+
+.large-heart {
+    display: block;
+
+    font-size: 50px;
+    margin-bottom: 20px;
+
+    animation: pulse 1.5s infinite;
+}
+
+/* =========================================
+   SCATTERED PHOTOS AND VIDEOS
+========================================= */
+
+.memory-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 35px 30px;
+
+    align-items: center;
+}
+
+.photo-card,
+.video-card {
+    padding: 10px;
+
+    position: relative;
+
+    transition:
+        transform 0.4s,
+        box-shadow 0.4s;
+}
+
+/* Different scattered positions */
+
+.memory-grid > :nth-child(4n + 1) {
+    transform: rotate(-4deg);
+}
+
+.memory-grid > :nth-child(4n + 2) {
+    transform: rotate(4deg) translateY(15px);
+}
+
+.memory-grid > :nth-child(4n + 3) {
+    transform: rotate(-2deg);
+}
+
+.memory-grid > :nth-child(4n) {
+    transform: rotate(3deg);
+}
+
+/* Hover interaction */
+
+.photo-card:hover,
+.video-card:hover {
+    transform: rotate(0deg) scale(1.04);
+
+    box-shadow: 0 0 35px #ff79b077;
+
+    z-index: 5;
+}
+
+/* Photograph appearance */
+
+.photo-card img {
+    display: block;
+
+    width: 100%;
+    height: 300px;
+
+    object-fit: cover;
+
+    border-radius: 15px;
+
+    cursor: zoom-in;
+}
+
+/* Video appearance */
+
+.video-card video {
+    display: block;
+
+    width: 100%;
+    height: 300px;
+
+    object-fit: contain;
+
+    background: rgba(15, 5, 25, 0.65);
+
+    border-radius: 15px;
+}
+
+/* Photograph and video captions */
+
+.photo-card p,
+.video-card p {
+    padding: 15px 5px 8px;
+
+    text-align: center;
+
+    font-size: 15px;
+    color: #fff0f7;
+}
+
+/* =========================================
+   BIRTHDAY WISHES
+========================================= */
+
+.wishes-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+.wish-card {
+    text-align: center;
+
+    padding: 25px 18px;
+
+    transition:
+        transform 0.3s,
+        box-shadow 0.3s;
+}
+
+.wish-card:hover {
+    transform: translateY(-8px);
+
+    box-shadow: 0 0 30px #ff79b055;
+}
+
+.wish-card span {
+    font-size: 40px;
+}
+
+.wish-card h3 {
+    color: var(--gold);
+
+    font-size: 22px;
+    margin: 15px 0;
+}
+
+.wish-card p {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   BIRTHDAY CAKE
+========================================= */
+
+.cake {
+    font-size: 95px;
+
+    margin: 20px 0;
+
+    animation: envelopeFloat 3s infinite;
+}
+
+#wishMessage {
+    margin-top: 20px;
+
+    color: var(--gold);
+    font-size: 17px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    text-align: center;
+
+    padding: 30px 20px;
+
+    background: rgba(20, 5, 30, 0.3);
+
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+
+    line-height: 2;
+    font-size: 14px;
+
+    color: #ffd6e6;
+}
+
+/* =========================================
+   FULLSCREEN PHOTO AND MESSAGE POPUPS
+========================================= */
+
+.modal {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(15, 5, 25, 0.88);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 95;
+
+    padding: 25px;
+    overflow-y: auto;
+}
+
+#expandedPhoto {
+    max-width: 95%;
+    max-height: 85vh;
+
+    object-fit: contain;
+
+    border-radius: 15px;
+
+    box-shadow: 0 0 40px #ff79b077;
+}
+
+.close-button {
+    position: absolute;
+
+    top: 15px;
+    right: 20px;
+
+    font-size: 35px;
+
+    background: none;
+    border: none;
+
+    color: white;
+}
+
+.close-button:hover {
+    color: #ff79b0;
+}
+
+.popup {
+    position: relative;
+
+    max-width: 550px;
+    width: 100%;
+
+    max-height: 90vh;
+    overflow-y: auto;
+
+    padding: 30px 25px;
+
+    text-align: center;
+
+    animation: fadeIn 0.7s ease;
+}
+
+.popup h2 {
+    color: var(--gold);
+
+    font-size: 25px;
+
+    margin: 15px 0;
+}
+
+.popup p {
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    margin-bottom: 18px;
+}
+
+/* =========================================
+   FLOATING BALLOONS
+========================================= */
+
+.balloon {
+    position: absolute;
+
+    bottom: -180px;
+
+    width: 48px;
+    height: 65px;
+
+    border-radius: 50% 50% 45% 45%;
+
+    box-shadow: inset -10px -10px 20px #00000022;
+
+    animation: balloonRise linear forwards;
+}
+
+.balloon::before {
+    content: "";
+
+    position: absolute;
+
+    top: 10px;
+    left: 10px;
+
+    width: 10px;
+    height: 18px;
+
+    background: #ffffff66;
+
+    border-radius: 50%;
+
+    transform: rotate(25deg);
+}
+
+.balloon::after {
+    content: "";
+
+    position: absolute;
+
+    top: 100%;
+    left: 50%;
+
+    width: 1px;
+    height: 65px;
+
+    background: #ffffff99;
+}
+
+/* =========================================
+   FLOATING HEARTS
+========================================= */
+
+.floating-heart {
+    position: absolute;
+
+    bottom: -50px;
+
+    animation: heartRise linear forwards;
+}
+
+/* =========================================
+   FALLING CONFETTI
+========================================= */
+
+.confetti {
+    position: absolute;
+
+    top: -30px;
+
+    width: 8px;
+    height: 13px;
+
+    animation: confettiFall linear forwards;
+}
+
+/* =========================================
+   SCROLL REVEAL ANIMATIONS
+========================================= */
+
+.reveal {
+    opacity: 0;
+
+    translate: 0 40px;
+
+    transition:
+        opacity 0.9s,
+        translate 0.9s;
+}
+
+.reveal.visible {
+    opacity: 1;
+    translate: 0 0;
+}
+
+/* =========================================
+   ENVELOPE FLOATING ANIMATION
+========================================= */
+
+@keyframes envelopeFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* =========================================
+   HEARTBEAT ANIMATION
+========================================= */
+
+@keyframes pulse {
+
+    0%, 100% {
+        scale: 1;
+    }
+
+    50% {
+        scale: 1.07;
+    }
+}
+
+/* =========================================
+   MOVING BIRTHDAY WORDS
+========================================= */
+
+@keyframes titleMove {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+/* =========================================
+   SHINING GLORIA BUTA TEXT
+========================================= */
+
+@keyframes textShine {
+
+    from {
+        background-position: 0%;
+    }
+
+    to {
+        background-position: 300%;
+    }
+}
+
+/* =========================================
+   FADE-IN ANIMATION
+========================================= */
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* =========================================
+   BALLOON ANIMATION
+========================================= */
+
+@keyframes balloonRise {
+
+    from {
+        transform:
+            translateY(0)
+            rotate(-8deg);
+    }
+
+    to {
+        transform:
+            translateY(calc(-100vh - 250px))
+            rotate(15deg);
+    }
+}
+
+/* =========================================
+   FLOATING HEART ANIMATION
+========================================= */
+
+@keyframes heartRise {
+
+    from {
+        transform: translateY(0);
+        opacity: 0.9;
+    }
+
+    to {
+        transform:
+            translateY(-115vh)
+            rotate(35deg);
+
+        opacity: 0;
+    }
+}
+
+/* =========================================
+   CONFETTI ANIMATION
+========================================= */
+
+@keyframes confettiFall {
+
+    from {
+        transform:
+            translateY(0)
+            rotate(0);
+    }
+
+    to {
+        transform:
+            translateY(110vh)
+            rotate(900deg);
+    }
+}
+
+/* =========================================
+   TABLET RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+
+    .hero-card {
+        max-width: 650px;
+        width: 95%;
+
+        padding: 35px 20px;
+    }
+
+    .birthday-title {
+        font-size: 42px;
+    }
+
+    .gloria-name {
+        font-size: 55px;
+    }
+
+    .love-text {
+        font-size: 28px;
+    }
+
+    .memory-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .wishes-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================
+   MOBILE PHONE RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 550px) {
+
+    .hero {
+        min-height: 100svh;
+        padding: 60px 12px 30px;
+    }
+
+    .hero-card {
+        width: 100%;
+
+        padding: 30px 15px;
+
+        border-radius: 20px;
+    }
+
+    .small-title {
+        font-size: 10px;
+        letter-spacing: 2px;
+
+        margin-bottom: 18px;
+    }
+
+    .birthday-title {
+        font-size: 26px;
+    }
+
+    .gloria-name {
+        font-size: 35px;
+        margin: 15px 0;
+    }
+
+    .love-text {
+        font-size: 22px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+
+        line-height: 1.7;
+        margin: 18px auto;
+    }
+
+    .glow-button {
+        font-size: 13px;
+
+        padding: 12px 20px;
+    }
+
+    .memory-grid {
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+    }
+
+    .section {
+        padding: 35px 22px;
+    }
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .section-heading h2 {
+        font-size: 30px;
+    }
+
+    .photo-card img,
+    .video-card video {
+        height: 320px;
+    }
+
+    .wishes-grid {
+        gap: 12px;
+    }
+
+    .wish-card {
+        padding: 20px 12px;
+    }
+
+    .wish-card h3 {
+        font-size: 19px;
+    }
+
+    .wish-card p {
+        font-size: 13px;
+    }
+
+    .message-card,
+    .cake-card,
+    .final-card {
+        padding: 30px 18px;
+    }
+
+    .message-card p,
+    .cake-card p,
+    .final-card p {
+        font-size: 15px;
+    }
+
+    .music-button {
+        top: 12px;
+        right: 12px;
+
+        font-size: 12px;
+
+        padding: 8px 15px;
+    }
+
+    .popup {
+        padding: 30px 18px;
+    }
+
+    .popup h2 {
+        font-size: 23px;
+    }
+
+    .balloon {
+        width: 35px;
+        height: 48px;
+    }
+
+    .balloon::after {
+        height: 45px;
+    }
+
+    .cake {
+        font-size: 85px;
+    }
+
+    .large-heart {
+        font-size: 45px;
+    }
+
+    .recipient {
+        font-size: 23px;
+    }
+}
+
+/* =========================================
+   EXTRA SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 360px) {
+
+    .birthday-title {
+        font-size: 22px;
+    }
+
+    .gloria-name {
+        font-size: 29px;
+    }
+
+    .love-text {
+        font-size: 19px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .small-title {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .photo-card img,
+    .video-card video {
+        height: 270px;
+    }
+}
+
+/* =========================================
+   CUSTOM SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: #180b20;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        #ff79b0,
+        #8e367d
+    );
+
+    border-radius: 10px;
+}
+
+::selection {
+    background: #d83b80;
+    color: white;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        translate: none;
+    }
+}
+
+/* =========================================
+   END OF STYLESHEET
+========================================= */

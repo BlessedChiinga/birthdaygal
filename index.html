@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Happy Birthday Gloria Buta ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Background photograph -->
+    <div class="background"></div>
+
+    <!-- Fireworks canvas -->
+    <canvas id="fireworks"></canvas>
+
+    <!-- Animated decorations -->
+    <div id="decorations"></div>
+
+    <!-- Background music -->
+    <audio id="birthdayMusic" loop preload="none">
+        <source src="music/birthday.mp4" type="audio/mpeg">
+    </audio>
+
+    <!-- Opening envelope -->
+    <section id="openingScreen">
+
+        <div class="envelope-container">
+
+            <p class="intro-text">
+                A special delivery for someone special
+            </p>
+
+            <button class="envelope"
+                    id="envelope"
+                    onclick="openSurprise()"
+                    aria-label="Open birthday surprise">
+
+                <div class="envelope-back"></div>
+
+                <div class="letter">
+                    <h2>Gloria Buta</h2>
+                    <p>You are loved ❤️</p>
+                </div>
+
+                <div class="envelope-front"></div>
+
+                <div class="envelope-flap"></div>
+
+                <div class="seal">❤️</div>
+
+            </button>
+
+            <h2 class="recipient">To: Gloria Buta</h2>
+
+            <p class="tap-text">
+                Tap the envelope to open your surprise
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Main birthday website -->
+    <main id="birthdayPage" hidden>
+
+        <!-- Music control -->
+        <button id="musicButton"
+                class="music-button"
+                onclick="toggleMusic()">
+            🎵 Music
+        </button>
+
+        <!-- Birthday introduction -->
+        <header class="hero">
+
+            <div class="glass hero-card">
+
+                <p class="small-title">
+                    ✨ TODAY IS ALL ABOUT YOU ✨
+                </p>
+
+                <h1 class="birthday-title">
+                    HAPPY BIRTHDAY
+                </h1>
+
+                <h2 class="gloria-name">
+                    GLORIA BUTA
+                </h2>
+
+                <h3 class="love-text">
+                    YOU ARE LOVED ❤️
+                </h3>
+
+                <p class="hero-description">
+                    A beautiful day for a beautiful soul.
+                    May your smile never fade and your
+                    happiness never end.
+                </p>
+
+                <button class="glow-button"
+                        onclick="showMemories()">
+                    Explore Your Surprise ↓
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- Special message -->
+        <section class="section">
+
+            <div class="glass message-card reveal">
+
+                <span class="large-heart">💖</span>
+
+                <h2>To Someone Truly Special</h2>
+
+                <p>
+                    Gloria, today is a celebration of you,
+                    your beautiful smile, your kindness
+                    and the wonderful person you are.
+                </p>
+
+                <p>
+                    May this new chapter of your life be
+                    filled with happiness, peace, success,
+                    unforgettable memories and countless
+                    blessings.
+                </p>
+
+                <p>
+                    Never forget that you are special,
+                    appreciated, valued and loved.
+                </p>
+
+                <h3>Keep smiling. Keep shining. ❤️</h3>
+
+            </div>
+
+        </section>
+
+        <!-- Scattered photographs and videos -->
+        <section class="section" id="memories">
+
+            <div class="section-heading reveal">
+
+                <p>THE BEAUTY OF EVERY MOMENT</p>
+
+                <h2>Beautiful Memories</h2>
+
+                <span>Every picture tells a beautiful story.</span>
+
+            </div>
+
+            <div class="memory-grid">
+
+                <div class="glass photo-card reveal">
+                    <img src="photos/photo1.jpeg"
+                         alt="Gloria memory 1"
+                         onclick="openPhoto(this.src)">
+                    <p>A beautiful soul ❤️</p>
+                </div>
+
+                <div class="glass photo-card reveal">
+                    <img src="photos/photo2.jpeg"
+                         alt="Gloria memory 2"
+                         onclick="openPhoto(this.src)">
+                    <p>Simply amazing ✨</p>
+                </div>
+
+                <div class="glass video-card reveal">
+                    <video controls playsinline preload="metadata">
+                        <source src="videos/video1.mp4"
+                                type="video/mp4">
+                    </video>
+                    <p>A moment worth remembering 💕</p>
+                </div>
+
+                <div class="glass photo-card reveal">
+                    <img src="photos/photo3.jpeg"
+                         alt="Gloria memory 3"
+                         onclick="openPhoto(this.src)">
+                    <p>Keep shining 🌟</p>
+                </div>
+
+                <div class="glass photo-card reveal">
+                    <img src="photos/photo4.jpeg"
+                         alt="Gloria memory 4"
+                         onclick="openPhoto(this.src)">
+                    <p>Beauty beyond words 🌹</p>
+                </div>
+
+                <div class="glass video-card reveal">
+                    <video controls playsinline preload="metadata">
+                        <source src="videos/video2.mp4"
+                                type="video/mp4">
+                    </video>
+                    <p>Unforgettable moments ❤️</p>
+                </div>
+
+                <div class="glass photo-card reveal">
+                    <img src="photos/photo5.jpeg"
+                         alt="Gloria memory 5"
+                         onclick="openPhoto(this.src)">
+                    <p>One of a kind 💎</p>
+                </div>
+
+                <div class="glass photo-card reveal">
+                    <img src="photos/photo6.jpeg"
+                         alt="Gloria memory 6"
+                         onclick="openPhoto(this.src)">
+                    <p>A smile worth celebrating 😊</p>
+                </div>
+
+                <div class="glass video-card reveal">
+                    <video controls playsinline preload="metadata">
+                        <source src="videos/video3.mp4"
+                                type="video/mp4">
+                    </video>
+                    <p>Beautiful memories 🎀</p>
+                </div>
+
+                <div class="glass photo-card reveal">
+                    <img src="photos/photo7.jpeg"
+                         alt="Gloria memory 7"
+                         onclick="openPhoto(this.src)">
+                    <p>Forever special 💖</p>
+                </div>
+
+                <div class="glass photo-card reveal">
+                    <img src="photos/photo8.jpeg"
+                         alt="Gloria memory 8"
+                         onclick="openPhoto(this.src)">
+                    <p>Pure elegance 🌷</p>
+                </div>
+
+                <div class="glass video-card reveal">
+                    <video controls playsinline preload="metadata">
+                        <source src="videos/video4.mp4"
+                                type="video/mp4">
+                    </video>
+                    <p>Happiness looks good on you ✨</p>
+                </div>
+
+                <div class="glass photo-card reveal">
+                    <img src="photos/photo9.jpeg"
+                         alt="Gloria memory 9"
+                         onclick="openPhoto(this.src)">
+                    <p>Precious moments 💗</p>
+                </div>
+
+                <div class="glass photo-card reveal">
+                    <img src="photos/photo10.jpeg"
+                         alt="Gloria memory 10"
+                         onclick="openPhoto(this.src)">
+                    <p>You are loved ❤️</p>
+                </div>
+
+                <div class="glass video-card reveal">
+                    <video controls playsinline preload="metadata">
+                        <source src="videos/video5.mp4"
+                                type="video/mp4">
+                    </video>
+                    <p>A beautiful celebration 🎉</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Birthday wishes -->
+        <section class="section">
+
+            <div class="section-heading reveal">
+                <h2>My Wishes For You</h2>
+            </div>
+
+            <div class="wishes-grid">
+
+                <div class="glass wish-card reveal">
+                    <span>💖</span>
+                    <h3>Love</h3>
+                    <p>May your heart always be surrounded by love.</p>
+                </div>
+
+                <div class="glass wish-card reveal">
+                    <span>😊</span>
+                    <h3>Happiness</h3>
+                    <p>May every day give you a reason to smile.</p>
+                </div>
+
+                <div class="glass wish-card reveal">
+                    <span>🌟</span>
+                    <h3>Success</h3>
+                    <p>May all your beautiful dreams come true.</p>
+                </div>
+
+                <div class="glass wish-card reveal">
+                    <span>🙏</span>
+                    <h3>Blessings</h3>
+                    <p>May God guide and bless every step you take.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Birthday cake -->
+        <section class="section">
+
+            <div class="glass cake-card reveal">
+
+                <h2>Make A Birthday Wish</h2>
+
+                <div class="cake" id="cake">🎂</div>
+
+                <p>Close your eyes and make a beautiful wish.</p>
+
+                <button class="glow-button"
+                        onclick="makeWish()">
+                    Blow Out The Candles
+                </button>
+
+                <p id="wishMessage"></p>
+
+            </div>
+
+        </section>
+
+        <!-- Final surprise -->
+        <section class="section">
+
+            <div class="glass final-card reveal">
+
+                <div class="large-heart">❤️</div>
+
+                <h2>One Last Thing, Gloria...</h2>
+
+                <p>There is something else waiting for you.</p>
+
+                <button class="glow-button"
+                        onclick="finalSurprise()">
+                    Open My Final Message 💌
+                </button>
+
+                <button class="glow-button secondary"
+                        onclick="celebrate()">
+                    Replay Fireworks 🎆
+                </button>
+
+            </div>
+
+        </section>
+
+        <footer>
+            <p>Made with love, especially for Gloria Buta.</p>
+            <p>Happy Birthday ❤️</p>
+        </footer>
+
+    </main>
+
+    <!-- Fullscreen photograph viewer -->
+    <div id="photoModal"
+         class="modal"
+         onclick="closePhoto()"
+         hidden>
+
+        <button class="close-button"
+                aria-label="Close photograph">×</button>
+
+        <img id="expandedPhoto" alt="Gloria's photograph">
+
+    </div>
+
+    <!-- Final message popup -->
+    <div id="finalModal" class="modal" hidden>
+
+        <div class="glass popup">
+
+            <button class="close-button"
+                    onclick="closeFinal()"
+                    aria-label="Close message">×</button>
+
+            <div class="large-heart">💖</div>
+
+            <h2>Dear Gloria Buta</h2>
+
+            <p>
+                Out of all the beautiful things in this
+                world, today we celebrate one of them — YOU.
+            </p>
+
+            <p>
+                May life bring you everything your heart
+                desires. May your smile continue to brighten
+                the world around you.
+            </p>
+
+            <h2>HAPPY BIRTHDAY</h2>
+
+            <h2>YOU ARE LOVED ❤️</h2>
+
+            <button class="glow-button"
+                    onclick="closeFinal()">
+                With Love ❤️
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
